@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Atharv Sharma &mdash; Chief Growth Officer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080810;--bg2:#0e0e1a;--bg3:#14142a;
+  --gold:#d4a843;--gold2:#f0c96a;
+  --gold-dim:rgba(212,168,67,0.12);--gold-dim2:rgba(212,168,67,0.06);
+  --text:#ede8dc;--text2:#9891a8;--text3:#5c5572;
+  --border:rgba(212,168,67,0.18);--border2:rgba(255,255,255,0.06);
+  --ff-display:'Cormorant Garamond',Georgia,serif;
+  --ff-body:'Outfit',sans-serif;
+  --rad:10px;--ease:cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:var(--ff-body);overflow-x:hidden;line-height:1.7;cursor:none}
+a{color:var(--gold);text-decoration:none;transition:color .25s}
+a:hover{color:var(--gold2)}
+::selection{background:var(--gold);color:#080810}
+
+/* CURSOR */
+#cursor{position:fixed;top:0;left:0;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-200px,-200px);transition:transform .08s,width .18s,height .18s,opacity .2s}
+#cursor-ring{position:fixed;top:0;left:0;width:34px;height:34px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;opacity:.45;transform:translate(-200px,-200px);transition:opacity .25s}
+body.touch-device #cursor,body.touch-device #cursor-ring{display:none}
+body.touch-device{cursor:auto}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 5vw;background:rgba(8,8,16,0);backdrop-filter:blur(0px);border-bottom:1px solid transparent;transition:background .4s,backdrop-filter .4s,border-color .4s}
+nav.scrolled{background:rgba(8,8,16,.92);backdrop-filter:blur(18px);border-color:var(--border)}
+.nav-logo{font-family:var(--ff-display);font-size:1.6rem;font-weight:700;color:var(--gold);letter-spacing:3px;cursor:pointer}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text2);font-weight:500;transition:color .25s;position:relative;cursor:pointer}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;z-index:201}
+.nav-burger span{display:block;width:24px;height:1.5px;background:var(--text);transition:.3s}
+
+/* MOBILE NAV */
+.nav-mobile{display:none;position:fixed;inset:0;background:rgba(8,8,16,.97);z-index:199;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;backdrop-filter:blur(20px)}
+.nav-mobile.open{display:flex}
+.nav-mobile a{font-family:var(--ff-display);font-size:2.4rem;font-weight:700;color:var(--text2);transition:color .2s;cursor:pointer}
+.nav-mobile a:hover{color:var(--gold)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:8rem 5vw 5rem;position:relative;overflow:hidden}
+.hero-bg-lines{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-bg-lines svg{position:absolute;bottom:0;right:0;width:60%;opacity:.04}
+.hero-tag{display:inline-flex;align-items:center;gap:.6rem;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;opacity:0;animation:fadeUp .8s var(--ease) .2s forwards}
+.hero-tag-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.65)}}
+.hero-name{font-family:var(--ff-display);font-size:clamp(4rem,10vw,9rem);font-weight:700;line-height:.92;letter-spacing:-.02em;opacity:0;animation:fadeUp .9s var(--ease) .35s forwards}
+.hero-name span{display:block;color:var(--gold);font-style:italic}
+.hero-sub{margin-top:2rem;max-width:480px;color:var(--text2);font-size:1.05rem;font-weight:300;opacity:0;animation:fadeUp .8s var(--ease) .5s forwards}
+.hero-ctas{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:2.8rem;opacity:0;animation:fadeUp .8s var(--ease) .65s forwards}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.78rem 2rem;font-size:.85rem;font-weight:500;letter-spacing:.06em;border-radius:4px;transition:background .25s,color .25s,transform .25s,border-color .25s;cursor:pointer;border:none}
+.btn-gold{background:var(--gold);color:#08080f}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{border:1.5px solid var(--border);color:var(--text);background:transparent}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim);transform:translateY(-2px)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:5vw;display:flex;align-items:center;gap:.8rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);opacity:0;animation:fadeUp .8s var(--ease) 1s forwards}
+.hero-scroll-line{width:40px;height:1px;background:var(--text3);position:relative;overflow:hidden}
+.hero-scroll-line::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--gold);animation:lineSlide 2s ease-in-out infinite 1.5s}
+@keyframes lineSlide{0%,100%{left:-100%}50%{left:100%}}
+.hero-badge{position:absolute;right:5vw;bottom:4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:110px;height:110px;border:1px solid var(--border);border-radius:50%;background:var(--gold-dim2);opacity:0;animation:fadeIn 1s ease 1.2s forwards}
+.hero-badge span{font-family:var(--ff-display);font-size:.88rem;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;line-height:1.4;text-align:center}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* SECTIONS */
+section{padding:7rem 5vw}
+.s-label{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;font-weight:500}
+.s-title{font-family:var(--ff-display);font-size:clamp(2.2rem,4vw,3.4rem);font-weight:700;color:var(--text);letter-spacing:-.02em;line-height:1.1}
+.s-line{width:44px;height:2px;background:var(--gold);margin-top:1.2rem;border-radius:2px}
+.s-line.c{margin:1.2rem auto 0}
+
+/* REVEAL */
+.reveal{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js-loaded .reveal{opacity:0;transform:translateY(28px)}
+.js-loaded .reveal.visible{opacity:1;transform:none}
+
+/* ABOUT */
+#about{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.about-wrap{display:grid;grid-template-columns:1fr 1.7fr;gap:5rem;align-items:start;margin-top:4rem}
+.about-right p{color:var(--text2);font-size:1.02rem;margin-bottom:1rem;font-weight:300}
+.about-right strong{color:var(--text);font-weight:500}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border)}
+.stat-n{font-family:var(--ff-display);font-size:3rem;font-weight:700;color:var(--gold);line-height:1}
+.stat-l{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text3);margin-top:.3rem}
+
+/* EXPERIENCE */
+#experience{background:var(--bg2);text-align:center}
+#experience .s-label,#experience .s-title{text-align:center}
+.tl{max-width:780px;margin:4rem auto 0;text-align:left;position:relative}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--gold),transparent 90%)}
+.tl-item{padding-left:3rem;margin-bottom:3.5rem;position:relative}
+.tl-dot{position:absolute;left:-6px;top:.6rem;width:13px;height:13px;border-radius:50%;border:1.5px solid var(--gold);background:var(--bg2);transition:background .3s}
+.tl-dot.on{background:var(--gold);box-shadow:0 0 14px rgba(212,168,67,.5)}
+.tl-date{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.6rem}
+.tl-card{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--rad);padding:1.8rem 2rem;transition:border-color .3s,transform .3s;cursor:default}
+.tl-card:hover{border-color:var(--border);transform:translateX(4px)}
+.tl-card.feat{border-color:rgba(212,168,67,.35);background:linear-gradient(135deg,var(--bg3) 0%,rgba(212,168,67,.07) 100%)}
+.tl-card h3{font-family:var(--ff-display);font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:.25rem}
+.tl-co{font-size:.85rem;color:var(--gold);margin-bottom:1rem;font-weight:500}
+.tl-card ul{padding-left:1.2rem}
+.tl-card li{color:var(--text2);font-size:.93rem;margin-bottom:.5rem;font-weight:300}
+.tl-card li strong{color:var(--text);font-weight:500}
+
+/* SKILLS */
+#skills{background:var(--bg);text-align:center}
+#skills .s-label,#skills .s-title{text-align:center}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem;max-width:980px;margin:3.5rem auto 0}
+.sk-card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rad);padding:2rem 1.8rem;text-align:left;transition:border-color .3s,transform .3s;cursor:default}
+.sk-card:hover{border-color:var(--border);transform:translateY(-4px)}
+.sk-icon{font-size:1.5rem;margin-bottom:1rem}
+.sk-card h4{font-family:var(--ff-display);font-size:1.15rem;font-weight:600;color:var(--text);margin-bottom:.5rem}
+.sk-card p{color:var(--text2);font-size:.88rem;line-height:1.6;font-weight:300}
+.sk-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+.pill{font-size:.72rem;padding:.22rem .65rem;border:1px solid var(--border);border-radius:20px;color:var(--text3);letter-spacing:.04em;transition:border-color .2s,color .2s}
+.sk-card:hover .pill{border-color:rgba(212,168,67,.3);color:var(--text2)}
+
+/* EDUCATION */
+#education{background:var(--bg2);text-align:center}
+#education .s-label,#education .s-title{text-align:center}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem;max-width:880px;margin:3.5rem auto 0}
+.edu-card{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--rad);padding:1.8rem;text-align:left;transition:border-color .3s;cursor:default}
+.edu-card:hover,.edu-card.hl{border-color:rgba(212,168,67,.35)}
+.edu-card.hl{background:linear-gradient(135deg,var(--bg3),rgba(212,168,67,.08))}
+.edu-yr{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.4rem}
+.edu-card h4{font-family:var(--ff-display);font-size:1.08rem;font-weight:700;color:var(--text);margin-bottom:.25rem}
+.edu-card p{color:var(--text2);font-size:.85rem;margin-bottom:.8rem;font-weight:300}
+.edu-score{font-family:var(--ff-display);font-size:2.4rem;font-weight:700;color:var(--gold);line-height:1}
+.edu-bk{display:flex;flex-direction:column;gap:.3rem}
+.edu-bk span{font-size:.88rem;color:var(--text2);font-weight:300}
+.edu-bk strong{color:var(--gold2);font-weight:600}
+.ach-bar{display:flex;align-items:center;gap:1.5rem;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rad);padding:1.5rem 2rem;max-width:680px;margin:2.5rem auto 0;text-align:left}
+.ach-ico{font-size:1.8rem;flex-shrink:0}
+.ach-bar strong{font-family:var(--ff-display);font-size:1.05rem;font-weight:700;color:var(--text);display:block;margin-bottom:.2rem}
+.ach-bar p{color:var(--text2);font-size:.88rem;font-weight:300;margin:0}
+
+/* CONTACT */
+#contact{background:var(--bg);text-align:center}
+#contact .s-label,#contact .s-title{text-align:center}
+.contact-sub{color:var(--text2);font-size:.98rem;font-weight:300;margin-top:.5rem;margin-bottom:2.8rem}
+.contact-wrap{max-width:620px;margin:0 auto;text-align:left}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cf-field{display:flex;flex-direction:column;gap:.45rem;margin-bottom:.9rem}
+.cf-field label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);font-weight:600}
+.cf-field input,.cf-field textarea{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rad);padding:.82rem 1.1rem;color:var(--text);font-family:var(--ff-body);font-size:.93rem;font-weight:300;outline:none;transition:border-color .25s,background .25s;resize:vertical;width:100%;cursor:text}
+.cf-field input::placeholder,.cf-field textarea::placeholder{color:var(--text3)}
+.cf-field input:focus,.cf-field textarea:focus{border-color:var(--gold);background:var(--bg3)}
+.cf-btn{display:inline-flex;align-items:center;gap:.6rem;margin-top:.6rem;padding:.85rem 2.2rem;background:var(--gold);color:#08080f;font-family:var(--ff-body);font-size:.88rem;font-weight:600;letter-spacing:.06em;border:none;border-radius:4px;cursor:pointer;transition:background .25s,transform .25s}
+.cf-btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.cf-divider{display:flex;align-items:center;gap:1rem;margin:1.8rem 0;color:var(--text3);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.cf-divider::before,.cf-divider::after{content:'';flex:1;height:1px;background:var(--border2)}
+.cf-mail-link{display:flex;align-items:center;justify-content:center;gap:.8rem;width:100%;padding:1rem 1.5rem;background:var(--bg2);border:1px solid var(--border);border-radius:var(--rad);color:var(--gold);font-size:.92rem;font-weight:400;transition:border-color .25s,background .25s,transform .25s;cursor:pointer}
+.cf-mail-link:hover{border-color:var(--gold);background:var(--gold-dim);color:var(--gold2);transform:translateY(-2px)}
+.cf-mail-link svg{flex-shrink:0;opacity:.7}
+
+/* SUCCESS STATE */
+.cf-success{display:none;text-align:center;padding:2.5rem 2rem;background:var(--bg2);border:1px solid rgba(212,168,67,.35);border-radius:var(--rad)}
+.cf-success.show{display:block}
+.cf-success-icon{font-size:2.5rem;margin-bottom:1rem}
+.cf-success h3{font-family:var(--ff-display);font-size:1.5rem;font-weight:700;color:var(--gold);margin-bottom:.5rem}
+.cf-success p{color:var(--text2);font-size:.93rem;font-weight:300}
+
+/* FOOTER */
+footer{padding:2rem 5vw;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:.82rem}
+footer span{color:var(--gold)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .about-wrap{grid-template-columns:1fr;gap:2.5rem}
+  .hero-badge{display:none}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .nav-burger{display:flex}
+  section{padding:5rem 4vw}
+  .cf-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav id="navbar">
+  <div class="nav-logo">AS</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-burger" id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="nav-mobile" id="mobileNav">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#experience" onclick="toggleMenu()">Experience</a>
+  <a href="#skills" onclick="toggleMenu()">Skills</a>
+  <a href="#education" onclick="toggleMenu()">Education</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<header id="hero">
+  <div class="hero-bg-lines">
+    <svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="300" cy="300" r="280" stroke="white" stroke-width="0.5"/>
+      <circle cx="300" cy="300" r="200" stroke="white" stroke-width="0.5"/>
+      <circle cx="300" cy="300" r="120" stroke="white" stroke-width="0.5"/>
+      <line x1="20" y1="300" x2="580" y2="300" stroke="white" stroke-width="0.5"/>
+      <line x1="300" y1="20" x2="300" y2="580" stroke="white" stroke-width="0.5"/>
+      <line x1="102" y1="102" x2="498" y2="498" stroke="white" stroke-width="0.5"/>
+      <line x1="498" y1="102" x2="102" y2="498" stroke="white" stroke-width="0.5"/>
+    </svg>
+  </div>
+  <div style="position:relative;z-index:1">
+    <p class="hero-tag"><span class="hero-tag-dot"></span>Chief Growth Officer &middot; AccentVista Pvt. Ltd.</p>
+    <h1 class="hero-name">Atharv<span>Sharma</span></h1>
+    <p class="hero-sub">Entrepreneur at the intersection of media, technology &amp; governance &mdash; building impactful ventures in India&rsquo;s critical industries.</p>
+    <div class="hero-ctas">
+      <a href="#experience" class="btn btn-gold">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span class="hero-scroll-line"></span><span>Scroll</span></div>
+  <div class="hero-badge"><span>DPIIT</span><span>Recognized</span><span>Startup</span></div>
+</header>
+
+<section id="about">
+  <div class="s-label reveal">01 / About</div>
+  <div class="about-wrap">
+    <div class="reveal">
+      <h2 class="s-title">Who I<br><em style="color:var(--gold)">Am</em></h2>
+      <div class="s-line"></div>
+    </div>
+    <div class="about-right">
+      <p class="reveal">An ambitious and self-driven young entrepreneur currently serving as the <strong>Chief Growth Officer</strong> at <strong>AccentVista Private Limited</strong> &mdash; a DPIIT-recognized startup formerly known as AV Digital Worldwide.</p>
+      <p class="reveal">With over five years of hands-on corporate experience in business growth, strategic partnerships, and government engagement, I bring a unique blend of practical leadership, digital innovation, and long-term vision.</p>
+      <p class="reveal">My work with leading media houses and tech giants, coupled with strong communication and problem-solving skills, reflects my deep commitment to building impactful ventures in India&rsquo;s critical industries.</p>
+      <div class="about-stats reveal">
+        <div><div class="stat-n">5+</div><div class="stat-l">Years Experience</div></div>
+        <div><div class="stat-n">10+</div><div class="stat-l">OEM Partners</div></div>
+        <div><div class="stat-n">1</div><div class="stat-l">DPIIT Startup</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="s-label reveal">02 / Experience</div>
+  <h2 class="s-title reveal">Professional Journey</h2>
+  <div class="s-line c reveal"></div>
+  <div class="tl">
+    <div class="tl-item reveal">
+      <div class="tl-dot on"></div>
+      <div class="tl-date">2021 &ndash; Present</div>
+      <div class="tl-card feat">
+        <h3>Chief Growth Officer</h3>
+        <p class="tl-co">AccentVista Private Limited &middot; Indore, M.P.</p>
+        <ul>
+          <li>Co-founded a DPIIT-registered startup delivering Media Process Outsourcing and IT solutions to media houses, corporations, and government bodies.</li>
+          <li>Solely managed B2B &amp; B2G marketing, brand strategy, and partnerships &mdash; securing clients including <strong>Dailyhunt, NEWJ (Reliance/Jio)</strong>, and <strong>Dainik Bhaskar</strong>.</li>
+          <li>Represented the company in Prasar Bharati&rsquo;s 6-month OTT &lsquo;Waves&rsquo; consultation alongside leaders from <strong>Google, Microsoft, AWS, Jio</strong>, and <strong>Oracle</strong>.</li>
+          <li>Built global OEM alliances with <strong>Microsoft, Adobe, Samsung</strong>, and others; secured official Microsoft partner status for Government &amp; Commercial projects.</li>
+          <li>Developed <strong>INSISTA</strong> &mdash; a prototype AI-enabled Business Intelligence platform &mdash; and applied to the Startup India Seed Fund.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="s-label reveal">03 / Skills</div>
+  <h2 class="s-title reveal">What I Bring</h2>
+  <div class="s-line c reveal"></div>
+  <div class="skills-grid">
+    <div class="sk-card reveal">
+      <div class="sk-icon">&#128188;</div>
+      <h4>Business &amp; Strategy</h4>
+      <p>Strategic partnerships, B2B &amp; B2G marketing, corporate brand strategy, startup leadership, digital marketing.</p>
+      <div class="sk-pills"><span class="pill">Partnerships</span><span class="pill">B2G Sales</span><span class="pill">Brand Strategy</span></div>
+    </div>
+    <div class="sk-card reveal">
+      <div class="sk-icon">&#128187;</div>
+      <h4>Programming</h4>
+      <p>Working knowledge across languages and web technologies for product development.</p>
+      <div class="sk-pills"><span class="pill">Python</span><span class="pill">Java</span><span class="pill">JavaScript</span><span class="pill">HTML/CSS</span><span class="pill">MATLAB</span></div>
+    </div>
+    <div class="sk-card reveal">
+      <div class="sk-icon">&#127912;</div>
+      <h4>Creative &amp; Productivity</h4>
+      <p>Intermediate proficiency in creative software; high proficiency in the MS Office Suite.</p>
+      <div class="sk-pills"><span class="pill">Adobe CC</span><span class="pill">DaVinci Resolve</span><span class="pill">MS Office</span><span class="pill">WordPress</span></div>
+    </div>
+    <div class="sk-card reveal">
+      <div class="sk-icon">&#129302;</div>
+      <h4>AI &amp; Cloud</h4>
+      <p>Strong understanding of AI tools; intermediate proficiency in cloud computing and business intelligence platforms.</p>
+      <div class="sk-pills"><span class="pill">AI Tools</span><span class="pill">Cloud Computing</span><span class="pill">Business Intelligence</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="s-label reveal">04 / Education</div>
+  <h2 class="s-title reveal">Academic Background</h2>
+  <div class="s-line c reveal"></div>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-yr">Class X &middot; CBSE</div>
+      <h4>Board Examination</h4>
+      <p>Choithram School North Campus, Indore</p>
+      <div class="edu-score">89.2%</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-yr">Class XII &middot; CBSE</div>
+      <h4>Board Examination</h4>
+      <p>Choithram School North Campus, Indore</p>
+      <div class="edu-score">94.5%</div>
+    </div>
+    <div class="edu-card hl reveal">
+      <div class="edu-yr">2025 &ndash; Present</div>
+      <h4>BBA &mdash; Digital Business &amp; Entrepreneurship</h4>
+      <p>Indian Institute of Management Bangalore</p>
+      <div class="edu-bk">
+        <span>Programme: <strong>BBA DBE</strong></span>
+        <span>Institution: <strong>IIM Bangalore</strong></span>
+      </div>
+    </div>
+  </div>
+  <div class="ach-bar reveal">
+  <div class="ach-ico">&#127942;</div>
+  <div>
+    <strong>Best Delegate &mdash; Model United Nations</strong>
+    <p>Triumphed at Choithram School North Campus MUN &mdash; navigated intense debates with poise, diplomacy, and persuasive communication, earning recognition as the Best Delegate.</p>
+  </div>
+</div>
+
+<div class="ach-bar reveal">
+  <div class="ach-ico">&#128200;</div>
+  <div>
+    <strong>Agile COIL Program &mdash; IIM Bangalore</strong>
+    <p>Selected as 1 of only 30 candidates to represent IIM Bangalore in the Agile COIL program &mdash; tackled high-impact projects, mastered agile problem-solving, and demonstrated strategic leadership in a collaborative, fast-paced environment.</p>
+  </div>
+</div>
+
+<div class="ach-bar reveal">
+  <div class="ach-ico">&#127918;</div>
+  <div>
+    <strong>Runner-Up &mdash; Illusion.inc Challenge, IIMB Nova Fest</strong>
+    <p>Secured runner-up by pitching a humorous “scam-inspired” concept of selling imaginary land &mdash; wowed judges with creativity, wit, and storytelling flair, turning a playful idea into a standout performance.</p>
+  </div>
+</div>
+</section>
+
+<section id="contact">
+  <div class="s-label reveal">05 / Contact</div>
+  <h2 class="s-title reveal">Get In Touch</h2>
+  <div class="s-line c reveal"></div>
+  <p class="contact-sub reveal">Have an opportunity, partnership, or idea? Fill in the form or drop a direct email.</p>
+
+  <div class="contact-wrap reveal">
+
+    <!-- Form -->
+    <div id="cf-form-wrap">
+      <div class="cf-row">
+        <div class="cf-field">
+          <label for="cf-name">Your Name</label>
+          <input type="text" id="cf-name" placeholder="John Doe" />
+        </div>
+        <div class="cf-field">
+          <label for="cf-email">Your Email</label>
+          <input type="email" id="cf-email" placeholder="john@example.com" />
+        </div>
+      </div>
+      <div class="cf-field">
+        <label for="cf-subject">Subject</label>
+        <input type="text" id="cf-subject" placeholder="Partnership / Opportunity / Collaboration" />
+      </div>
+      <div class="cf-field">
+        <label for="cf-msg">Message</label>
+        <textarea id="cf-msg" rows="5" placeholder="Tell me more about what you have in mind..."></textarea>
+      </div>
+      <button class="cf-btn" onclick="submitForm()">
+        Send Message
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+
+      <div class="cf-divider">or reach out directly</div>
+
+      <a class="cf-mail-link" href="mailto:atharvsharma.2214@gmail.com">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+        atharvsharma.2214@gmail.com
+      </a>
+    </div>
+
+    <!-- Success message -->
+    <div class="cf-success" id="cf-success">
+      <div class="cf-success-icon">&#10003;</div>
+      <h3>Message Received!</h3>
+      <p>Thank you for reaching out. I&rsquo;ll get back to you soon.<br>You can also email me directly at <a href="mailto:atharvsharma.2214@gmail.com">atharvsharma.2214@gmail.com</a></p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>
+    &copy; 2025 <span>Atharv Sharma</span> 
+    &nbsp;&middot;&nbsp; 
+    <a href="https://www.linkedin.com/in/atharv-sharma-871316250/" target="_blank">
+      LinkedIn
+    </a>
+    &nbsp;&middot;&nbsp; 
+    Indore, India
+  </p>
+</footer>
+
+<script>
+(function(){
+
+  /* ---- TOUCH DETECTION: disable custom cursor on mobile/tablet ---- */
+  var isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+  if (isTouch) {
+    document.body.classList.add('touch-device');
+  } else {
+    var cur  = document.getElementById('cursor');
+    var ring = document.getElementById('cursor-ring');
+    var mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    var rx = mx, ry = my;
+
+    document.addEventListener('mousemove', function(e) {
+      mx = e.clientX; my = e.clientY;
+      cur.style.transform = 'translate(' + (mx - 5) + 'px,' + (my - 5) + 'px)';
+    });
+
+    (function loop() {
+      rx += (mx - rx - 17) * 0.13;
+      ry += (my - ry - 17) * 0.13;
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+      requestAnimationFrame(loop);
+    })();
+
+    function grow() {
+      cur.style.width  = '18px'; cur.style.height = '18px';
+      cur.style.transform = 'translate(' + (mx - 9) + 'px,' + (my - 9) + 'px)';
+      ring.style.opacity = '0.15';
+    }
+    function shrink() {
+      cur.style.width  = '10px'; cur.style.height = '10px';
+      cur.style.transform = 'translate(' + (mx - 5) + 'px,' + (my - 5) + 'px)';
+      ring.style.opacity = '0.45';
+    }
+
+    document.querySelectorAll('a,button,.sk-card,.tl-card,.edu-card,.btn,.nav-burger,.nav-logo,input,textarea').forEach(function(el){
+      el.addEventListener('mouseenter', grow);
+      el.addEventListener('mouseleave', shrink);
+    });
+
+    document.addEventListener('mouseleave', function(){ cur.style.opacity='0'; ring.style.opacity='0'; });
+    document.addEventListener('mouseenter', function(){ cur.style.opacity='1'; ring.style.opacity='0.45'; });
+  }
+
+  /* ---- NAVBAR ---- */
+  var nav = document.getElementById('navbar');
+  window.addEventListener('scroll', function(){
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ---- SCROLL REVEAL ---- */
+  document.documentElement.classList.add('js-loaded');
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+
+  /* ---- MOBILE NAV ---- */
+  window.toggleMenu = function(){
+    document.getElementById('mobileNav').classList.toggle('open');
+  };
+
+  /* ---- FAKE FORM SUBMIT ---- */
+  window.submitForm = function(){
+    var name    = document.getElementById('cf-name').value.trim();
+    var email   = document.getElementById('cf-email').value.trim();
+    var subject = document.getElementById('cf-subject').value.trim();
+    var msg     = document.getElementById('cf-msg').value.trim();
+    if (!name || !email || !subject || !msg) {
+      var fields = document.querySelectorAll('#cf-form-wrap input, #cf-form-wrap textarea');
+      fields.forEach(function(f){
+        f.style.borderColor = f.value.trim() ? '' : 'rgba(212,100,100,0.6)';
+      });
+      return;
+    }
+    document.getElementById('cf-form-wrap').style.display = 'none';
+    var s = document.getElementById('cf-success');
+    s.classList.add('show');
+  };
+
+})();
+</script>
+</body>
+</html>
